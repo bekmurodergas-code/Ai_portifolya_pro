@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-absolute-white: #ffffff;
+  --color-neon-red: #ff0000;
+  --color-dark-glass: rgba(20, 20, 20, 0.65);
+  --color-dark-glass-light: rgba(30, 30, 30, 0.55);
+  --font-inter: var(--font-sans);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-absolute-white);
+    color: #000000;
+    font-family: var(--font-inter), "Inter", sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    body {
+      cursor: auto;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #ffffff;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  *:focus-visible {
+    outline: 1px solid rgba(255, 0, 0, 0.4);
+    outline-offset: 2px;
+  }
+
+  .no-select {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+@layer utilities {
+  /* Dark glass panel */
+  .dark-glass-panel {
+    background: var(--color-dark-glass);
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    transition: border-color 0.5s ease, box-shadow 0.5s ease;
+  }
+
+  /* When hovered — red border glow */
+  .dark-glass-panel:hover {
+    border-color: rgba(255, 0, 0, 0.6);
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.15), 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Lighter variant */
+  .dark-glass-panel-light {
+    background: var(--color-dark-glass-light);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 0.5px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    transition: border-color 0.5s ease, box-shadow 0.5s ease;
+  }
+
+  .dark-glass-panel-light:hover {
+    border-color: rgba(255, 0, 0, 0.4);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.1), 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Section title style */
+  .section-title {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #000;
+  }
+
+  .section-subtitle {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(0, 0, 0, 0.4);
+    font-weight: 500;
+  }
+}
